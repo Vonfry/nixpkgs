@@ -40,8 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
-  # Regenerate in the upstream source directory with:
-  # nix run github:Cloudef/zig2nix -- zon2nix build.zig.zon deps.nix
+  # Regenerate via ./update.sh.
   deps = callPackage ./deps.nix {
     zig = zig_0_17;
   };
@@ -67,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     rcodesign sign $out/Applications/skhd.app
   '';
+
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Simple hotkey daemon for macOS, rewritten in Zig";
